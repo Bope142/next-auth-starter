@@ -12,6 +12,8 @@ export const ENV = createEnv({
     API_LOCAL_BASE_URL: z.string().min(1),
     APP_ENV: z.string().min(1).nonempty(),
     TOKEN_ENCRYPTION_KEY: z.string().min(1),
+    AUTH_GOOGLE_ID: z.string().min(1),
+    AUTH_GOOGLE_SECRET: z.string().min(1),
   },
   client: {
     NEXT_PUBLIC_APP_BASE_URL: z.string().min(1),
