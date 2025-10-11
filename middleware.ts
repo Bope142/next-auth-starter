@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { auth } from "./auth";
 
-const PUBLIC_ROUTES = ["/login", "/forgot-password"];
+const PUBLIC_ROUTES = ["/login", "/forgot-password", "/register"];
 
-const AUTH_ROUTES = ["/login", "/forgot-password"];
+const AUTH_ROUTES = ["/login", "/forgot-password", "/register"];
 
 function buildLoginUrl(origin: string, callbackUrl: string, error: string) {
   const loginUrl = new URL("/login", origin);
@@ -23,7 +23,7 @@ export default auth(async (req) => {
   }
 
   if (req.auth && req.auth.authTokens.expiresAt < currentTime) {
-    if (!["/login", "/forgot-password"].includes(pathname)) {
+    if (!["/login", "/forgot-password", "/register"].includes(pathname)) {
       return NextResponse.redirect(
         buildLoginUrl(req.nextUrl.origin, req.nextUrl.href, "session_expired")
       );

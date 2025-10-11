@@ -8,6 +8,7 @@ import shemaLogin, { LoginFormData } from "@/validators/auth/validator.login";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LockIcon, Mail } from "lucide-react";
+import Link from "next/link";
 
 export default function ContainerLogin() {
   const searchParams = useSearchParams();
@@ -159,6 +160,17 @@ export default function ContainerLogin() {
         >
           Se connecter avec Google
         </Button>
+        <div className="mt-6 text-center text-sm">
+          <span className="text-default-500">
+            Vous n&apos;avez pas de compte ?
+            <Link
+              href="/register"
+              className="text-black font-semibold hover:underline"
+            >
+              Créer un compte
+            </Link>
+          </span>
+        </div>
       </div>
     </div>
   );

@@ -77,9 +77,11 @@ export const handleServerActionError = (
         };
       }
 
+      console.error("Erreur de mutation:", error.response.data);
       return {
         error: [
-          error.response.data.error ||
+          error.response.data ||
+            error.response.data.error ||
             error.response.data.error.error ||
             error.response.data.error?.message ||
             DEFAULT_INTERNAL_ERROR,

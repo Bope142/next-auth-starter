@@ -1,10 +1,9 @@
 "use server";
-import { ENV } from "@/env";
+
 import {
   IActionError,
   IActionSuccess,
 } from "@/interfaces/interface.result-actions";
-import { callApiWithToken } from "@/libs/axiosServer";
 import { handleServerActionError } from "@/libs/handleServerActionError";
 import { actionClient } from "@/libs/safeAction";
 import { schemaRegisterUser } from "@/validators/auth/validator.register-user";
@@ -30,12 +29,16 @@ export const registerUser = actionClient
   .inputSchema(schemaRegisterUser)
   .action(async ({ parsedInput }): Promise<IActionSuccess | IActionError> => {
     try {
-      await callApiWithToken(
-        "",
-        `${ENV.API_BASE_URL}auth/register/`,
-        parsedInput,
-        "POST"
-      );
+      console.log("parsedInput", parsedInput);
+
+      // TODO: Uncomment this when the API is ready
+      //   await callApiWithToken(
+      //     "",
+      //     `${ENV.API_BASE_URL}auth/register/`,
+      //     parsedInput,
+      //     "POST",
+      //     false
+      //   );
 
       return {
         success: true,
