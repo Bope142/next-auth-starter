@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useStickyTabs } from "@/hooks/tabvs-sticky/use-sticky-tabs";
+import { useStickyTabs } from "@/hooks/tabv-sticky/use-sticky-tabs";
 import { useSidebar } from "@/contexts/SidebarApp/SidebarContext";
 
 interface Tab {

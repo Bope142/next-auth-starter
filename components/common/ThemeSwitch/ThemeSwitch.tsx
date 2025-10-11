@@ -1,7 +1,5 @@
-import type { SwitchProps } from "@heroui/react";
-
 import React from "react";
-import { Switch, useSwitch, VisuallyHidden } from "@heroui/react";
+import { Switch } from "@heroui/react";
 import { useTheme } from "next-themes";
 
 export const MoonIcon = (props: React.SVGProps<SVGSVGElement>) => {
