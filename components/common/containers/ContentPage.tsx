@@ -13,7 +13,7 @@ export default function ContentPage({
         {/* <SideBarre /> */}
         <div
           id="container_view_page"
-          className=" w-full  bg-gray-100 overflow-y-auto overflow-x-hidden scrollable rounded-b-4xl md:rounded-b-none"
+          className=" w-full  bg-gray-100 dark:bg-gray-900 overflow-y-auto overflow-x-hidden scrollable rounded-b-4xl md:rounded-b-none"
         >
           <main className="section__app w-full min-h-screen py-16 pt-5 ">
             {children}

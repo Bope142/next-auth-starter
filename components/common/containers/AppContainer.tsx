@@ -26,7 +26,7 @@ function AppContainer({
             <ModalProvider>
               <FullscreenProvider>
                 <SidebarProvider>
-                  <main className="relative overflow-hidden  bg-gray-50">
+                  <main className="relative overflow-hidden  bg-gray-50 dark:bg-gray-900">
                     <ContentPage>{children}</ContentPage>
                   </main>
                   <ToastMain />

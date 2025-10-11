@@ -2,6 +2,7 @@
 
 import AppContainer from "@/components/common/containers/AppContainer";
 import { Avatar, Button, Spinner } from "@heroui/react";
+import ThemeSwitch from "@/components/common/ThemeSwitch/ThemeSwitch";
 import { signOut, useSession } from "next-auth/react";
 import { getAvatarUrl } from "@/utils/utils";
 
@@ -27,6 +28,7 @@ const ContentUI = () => {
       </h1>
 
       <p className="text-default-500">{session?.user?.email}</p>
+      <ThemeSwitch />
 
       <Button
         color="primary"
