@@ -19,6 +19,7 @@ import {
   UserSession,
 } from "./validators/users/validator.user-session";
 import { UserGoogleAuth } from "./validators/auth/validator.user.google-auth";
+import { mockManagerSession } from "./mocks/session-user";
 
 // Constants
 const LOGIN_URL = `${ENV.API_BASE_URL}auth/signin`;
@@ -60,68 +61,115 @@ const config = {
         };
 
         try {
-          const responseSignin = await axios.post(LOGIN_URL, body);
+          // Here put the logic to sign in with email and password from the database or from the api with the credentials
+          // const responseSignin = await axios.post(LOGIN_URL, body);
 
-          if (responseSignin.status !== 201) {
-            throw new AuthError("Please provide both email & password");
-          }
+          // if (responseSignin.status !== 201) {
+          //   throw new AuthError("Please provide both email & password");
+          // }
 
-          if (
-            responseSignin &&
-            typeof responseSignin === "object" &&
-            "data" in responseSignin &&
-            responseSignin.data &&
-            responseSignin.data.success === true &&
-            responseSignin.data.data
-          ) {
-            const responseLogin: UserSession = validateApiResponse(
-              responseSignin.data.data,
-              schemaUserSession
-            );
+          // if (
+          //   responseSignin &&
+          //   typeof responseSignin === "object" &&
+          //   "data" in responseSignin &&
+          //   responseSignin.data &&
+          //   responseSignin.data.success === true &&
+          //   responseSignin.data.data
+          // ) {
+          //   const responseLogin: UserSession = validateApiResponse(
+          //     responseSignin.data.data,
+          //     schemaUserSession
+          //   );
 
-            const encryptedToken = await encryptToken(
-              responseLogin.authTokens.accessToken
-            );
-            const encryptedRefreshToken = await encryptToken(
-              responseLogin.authTokens.refreshToken
-            );
+          //   const encryptedToken = await encryptToken(
+          //     responseLogin.authTokens.accessToken
+          //   );
+          //   const encryptedRefreshToken = await encryptToken(
+          //     responseLogin.authTokens.refreshToken
+          //   );
 
-            const response = responseSignin.data.data;
-            const session: UserSession = validateApiResponse(
-              response,
-              schemaUserSession
-            );
+          //   const response = responseSignin.data.data;
+          //   const session: UserSession = validateApiResponse(
+          //     response,
+          //     schemaUserSession
+          //   );
 
-            // Set token expiration 30 minutes before actual expiry
-            const expireDateAccessToken = new Date(
-              session.authTokens.expiresAt
-            );
-            expireDateAccessToken.setMinutes(
-              expireDateAccessToken.getMinutes() - 30
-            );
+          //   // Set token expiration 30 minutes before actual expiry
+          //   const expireDateAccessToken = new Date(
+          //     session.authTokens.expiresAt
+          //   );
+          //   expireDateAccessToken.setMinutes(
+          //     expireDateAccessToken.getMinutes() - 30
+          //   );
 
-            const expireDateRefreshToken = new Date(
-              session.authTokens.refreshExpiresAt
-            );
-            expireDateRefreshToken.setMinutes(
-              expireDateRefreshToken.getMinutes() - 30
-            );
+          //   const expireDateRefreshToken = new Date(
+          //     session.authTokens.refreshExpiresAt
+          //   );
+          //   expireDateRefreshToken.setMinutes(
+          //     expireDateRefreshToken.getMinutes() - 30
+          //   );
 
-            return {
-              username: session.user.username,
-              email: session.user.email,
-              role: session.user.role,
-              authTokens: {
-                accessToken: encryptedToken,
-                refreshToken: encryptedRefreshToken,
-                expiresAt: expireDateAccessToken.getTime(),
-                refreshExpiresAt: expireDateRefreshToken.getTime(),
-              },
-              user: session.user,
-            };
-          } else {
-            throw new AuthError("Please provide both email & password");
-          }
+          //   return {
+          //     username: session.user.username,
+          //     email: session.user.email,
+          //     role: session.user.role,
+          //     authTokens: {
+          //       accessToken: encryptedToken,
+          //       refreshToken: encryptedRefreshToken,
+          //       expiresAt: expireDateAccessToken.getTime(),
+          //       refreshExpiresAt: expireDateRefreshToken.getTime(),
+          //     },
+          //     user: session.user,
+          //   };
+          // } else {
+          //   throw new AuthError("Please provide both email & password");
+          // }
+
+          // For now, we will return a mock session
+
+          const responseLogin: UserSession = validateApiResponse(
+            mockManagerSession,
+            schemaUserSession
+          );
+
+          const encryptedToken = await encryptToken(
+            responseLogin.authTokens.accessToken
+          );
+          const encryptedRefreshToken = await encryptToken(
+            responseLogin.authTokens.refreshToken
+          );
+
+          const response = mockManagerSession;
+          const session: UserSession = validateApiResponse(
+            response,
+            schemaUserSession
+          );
+
+          // Set token expiration 30 minutes before actual expiry
+          const expireDateAccessToken = new Date(session.authTokens.expiresAt);
+          expireDateAccessToken.setMinutes(
+            expireDateAccessToken.getMinutes() - 30
+          );
+
+          const expireDateRefreshToken = new Date(
+            session.authTokens.refreshExpiresAt
+          );
+          expireDateRefreshToken.setMinutes(
+            expireDateRefreshToken.getMinutes() - 30
+          );
+
+          return {
+            username: session.user.username,
+            email: session.user.email,
+            role: session.user.role,
+            authTokens: {
+              accessToken: encryptedToken,
+              refreshToken: encryptedRefreshToken,
+              expiresAt: expireDateAccessToken.getTime(),
+              refreshExpiresAt: expireDateRefreshToken.getTime(),
+            },
+            user: session.user,
+          };
         } catch (error: unknown) {
           console.log("error", error);
           throw extractAuthError(error);
@@ -177,81 +225,128 @@ const config = {
           return false;
         }
 
-        const body: UserGoogleAuth = {
-          email,
-          nom,
-          prenom,
-          picture,
-          provider: "GOOGLE",
-          email_verified,
+        // For now, we will return a mock session
+        const responseLogin: UserSession = validateApiResponse(
+          mockManagerSession,
+          schemaUserSession
+        );
+
+        const encryptedToken = await encryptToken(
+          responseLogin.authTokens.accessToken
+        );
+        const encryptedRefreshToken = await encryptToken(
+          responseLogin.authTokens.refreshToken
+        );
+
+        const response = mockManagerSession;
+        const session: UserSession = validateApiResponse(
+          response,
+          schemaUserSession
+        );
+
+        // Set token expiration 30 minutes before actual expiry
+        const expireDateAccessToken = new Date(session.authTokens.expiresAt);
+        expireDateAccessToken.setMinutes(
+          expireDateAccessToken.getMinutes() - 30
+        );
+
+        const expireDateRefreshToken = new Date(
+          session.authTokens.refreshExpiresAt
+        );
+        expireDateRefreshToken.setMinutes(
+          expireDateRefreshToken.getMinutes() - 30
+        );
+
+        user.email = session.user.email;
+        user.username = session.user.username;
+        user.role = session.user.role;
+        user.authTokens = {
+          accessToken: encryptedToken,
+          refreshToken: encryptedRefreshToken,
+          expiresAt: expireDateAccessToken.getTime(),
+          refreshExpiresAt: expireDateRefreshToken.getTime(),
         };
 
-        try {
-          const responseSignin = await axios.post(LOGIN_URL, body);
+        return true;
 
-          if (responseSignin.status !== 201) {
-            throw new AuthError("Please provide both email & password");
-          }
+        // Here is where you should implement the logic to authenticate with Google,
+        // or send the data to an API for authentication.
 
-          if (
-            responseSignin &&
-            typeof responseSignin === "object" &&
-            "data" in responseSignin &&
-            responseSignin.data &&
-            responseSignin.data.success === true &&
-            responseSignin.data.data
-          ) {
-            const responseLogin: UserSession = validateApiResponse(
-              responseSignin.data.data,
-              schemaUserSession
-            );
+        // const body: UserGoogleAuth = {
+        //   email,
+        //   nom,
+        //   prenom,
+        //   picture,
+        //   provider: "GOOGLE",
+        //   email_verified,
+        // };
 
-            const encryptedToken = await encryptToken(
-              responseLogin.authTokens.accessToken
-            );
-            const encryptedRefreshToken = await encryptToken(
-              responseLogin.authTokens.refreshToken
-            );
+        // try {
+        //   const responseSignin = await axios.post(LOGIN_URL, body);
 
-            const response = responseSignin.data.data;
-            const session: UserSession = validateApiResponse(
-              response,
-              schemaUserSession
-            );
+        //   if (responseSignin.status !== 201) {
+        //     throw new AuthError("Please provide both email & password");
+        //   }
 
-            // Set token expiration 30 minutes before actual expiry
-            const expireDateAccessToken = new Date(
-              session.authTokens.expiresAt
-            );
-            expireDateAccessToken.setMinutes(
-              expireDateAccessToken.getMinutes() - 30
-            );
+        //   if (
+        //     responseSignin &&
+        //     typeof responseSignin === "object" &&
+        //     "data" in responseSignin &&
+        //     responseSignin.data &&
+        //     responseSignin.data.success === true &&
+        //     responseSignin.data.data
+        //   ) {
+        //     const responseLogin: UserSession = validateApiResponse(
+        //       responseSignin.data.data,
+        //       schemaUserSession
+        //     );
 
-            const expireDateRefreshToken = new Date(
-              session.authTokens.refreshExpiresAt
-            );
-            expireDateRefreshToken.setMinutes(
-              expireDateRefreshToken.getMinutes() - 30
-            );
+        //     const encryptedToken = await encryptToken(
+        //       responseLogin.authTokens.accessToken
+        //     );
+        //     const encryptedRefreshToken = await encryptToken(
+        //       responseLogin.authTokens.refreshToken
+        //     );
 
-            user.email = session.user.email;
-            user.username = session.user.username;
-            user.role = session.user.role;
-            user.authTokens = {
-              accessToken: encryptedToken,
-              refreshToken: encryptedRefreshToken,
-              expiresAt: expireDateAccessToken.getTime(),
-              refreshExpiresAt: expireDateRefreshToken.getTime(),
-            };
+        //     const response = responseSignin.data.data;
+        //     const session: UserSession = validateApiResponse(
+        //       response,
+        //       schemaUserSession
+        //     );
 
-            return true;
-          } else {
-            return false;
-          }
-        } catch (error: unknown) {
-          console.log("error", error);
-          return false;
-        }
+        //     // Set token expiration 30 minutes before actual expiry
+        //     const expireDateAccessToken = new Date(
+        //       session.authTokens.expiresAt
+        //     );
+        //     expireDateAccessToken.setMinutes(
+        //       expireDateAccessToken.getMinutes() - 30
+        //     );
+
+        //     const expireDateRefreshToken = new Date(
+        //       session.authTokens.refreshExpiresAt
+        //     );
+        //     expireDateRefreshToken.setMinutes(
+        //       expireDateRefreshToken.getMinutes() - 30
+        //     );
+
+        //     user.email = session.user.email;
+        //     user.username = session.user.username;
+        //     user.role = session.user.role;
+        //     user.authTokens = {
+        //       accessToken: encryptedToken,
+        //       refreshToken: encryptedRefreshToken,
+        //       expiresAt: expireDateAccessToken.getTime(),
+        //       refreshExpiresAt: expireDateRefreshToken.getTime(),
+        //     };
+
+        //     return true;
+        //   } else {
+        //     return false;
+        //   }
+        // } catch (error: unknown) {
+        //   console.log("error", error);
+        //   return false;
+        // }
       }
       //---------------------------------------------------------------------------------------------------------------
 
