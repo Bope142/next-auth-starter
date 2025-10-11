@@ -1,11 +1,10 @@
 /* @import url("./reset.css"); */
-
+@import url("./utilities.css");
 @import "tailwindcss";
 @plugin "./hero.ts";
 
 @source "../../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}";
 @custom-variant dark (&:is(.dark *));
-@import url("./utilities.css");
 
 /***
 *  Utilities styles
@@ -72,7 +71,7 @@
 
 * {
   user-select: none !important;
-  font-family: var(--font-figtree) !important;
+  font-family: var(--font-geist-sans) !important;
 }
 @theme inline {
   --color-background: var(--background);
@@ -187,13 +186,13 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-figtree);
+  font-family: var(--font-geist-sans);
 }
 
 canvas {
-  font-family: var(--font-figtree) !important;
+  font-family: var(--font-geist-sans) !important;
   & * {
-    font-family: var(--font-figtree) !important;
+    font-family: var(--font-geist-sans) !important;
   }
 }
 #profile-user-sidebarre {
