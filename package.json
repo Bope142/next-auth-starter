@@ -9,6 +9,11 @@
     "lint": "eslint",
     "update:check": "npx npm-check-updates",
     "update:all": "npx npm-check-updates -u && npm install",
+    "push:safe": "npm run build && git push",
+    "push:origin": "npm run build && git push origin",
+    "push:main": "npm run build && git push origin main",
+    "commit:safe": "npm run lint && git add . && git commit",
+    "deploy:check": "npm run lint && npm run build",
     "update:interactive": "npx npm-check-updates -i"
   },
   "dependencies": {
