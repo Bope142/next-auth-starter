@@ -16,9 +16,11 @@ export interface ApiQueryConfig<TData> {
   queryKey: (string | number | boolean | undefined | null)[];
 
   /** Fonction qui effectue l'appel API */
-  queryFn: () => Promise<{
-    data?: { success: boolean; error?: string[]; data?: TData };
-  }>;
+  queryFn: () => Promise<
+    | { data?: { success: boolean; error?: string[]; data?: TData } }
+    | { success: true; data: TData }
+    | { success: false; error: string[] }
+  >;
 
   /** Durée pendant laquelle les données sont considérées comme fraîches (en ms) */
   staleTime?: number;
@@ -93,11 +95,32 @@ export const useApiQuery = <TData>(
     try {
       const response = await queryFn();
 
-      // Vérifier si la réponse indique un échec
-      if (response?.data?.success === false) {
+      // Format 1: { success: false; error: string[] }
+      if ("success" in response && response.success === false) {
+        // Gestion automatique des erreurs d'authentification
+        if (handleAuthErrors && "error" in response && response.error) {
+          handleClientAuthError(response.error, handleAuthErrors);
+        }
+        throw new Error(
+          ("error" in response && response.error?.join(", ")) ||
+            "Une erreur est survenue"
+        );
+      }
+
+      // Format 2: { success: true; data: TData }
+      if (
+        "success" in response &&
+        response.success === true &&
+        "data" in response
+      ) {
+        return response.data ?? null;
+      }
+
+      // Format 3 (legacy): { data?: { success: boolean; error?: string[]; data?: TData } }
+      if ("data" in response && response.data?.success === false) {
         // Gestion automatique des erreurs d'authentification
         if (handleAuthErrors && response.data.error) {
-          handleClientAuthError(response.data.error, false);
+          handleClientAuthError(response.data.error, handleAuthErrors);
         }
         throw new Error(
           response.data.error?.join(", ") || "Une erreur est survenue"
@@ -107,6 +130,7 @@ export const useApiQuery = <TData>(
       // Retourner les données ou null
       return response?.data?.data ?? null;
     } catch (error) {
+      console.log(error);
       throw error;
     }
   };
@@ -162,7 +186,11 @@ export const usePaginatedQuery = <
   queryKeyPrefix: string;
   queryFn: (
     params: TParams
-  ) => Promise<{ data?: { success: boolean; error?: string[]; data?: TData } }>;
+  ) => Promise<
+    | { data?: { success: boolean; error?: string[]; data?: TData } }
+    | { success: true; data: TData }
+    | { success: false; error: string[] }
+  >;
   params?: TParams;
   options?: Partial<ApiQueryConfig<TData>>;
 }): UseQueryResult<TData | null, Error> => {
@@ -215,9 +243,11 @@ export const usePaginatedQuery = <
  */
 export const useDetailQuery = <TData>(config: {
   queryKeyPrefix: string;
-  queryFn: () => Promise<{
-    data?: { success: boolean; error?: string[]; data?: TData };
-  }>;
+  queryFn: () => Promise<
+    | { data?: { success: boolean; error?: string[]; data?: TData } }
+    | { success: true; data: TData }
+    | { success: false; error: string[] }
+  >;
   id: string | number;
   options?: Partial<ApiQueryConfig<TData>>;
 }): UseQueryResult<TData | null, Error> => {
