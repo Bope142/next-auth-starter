@@ -232,9 +232,8 @@ export const useCustomMutation = <TData = unknown, TVariables = unknown>(
           },
           onValidationError: (errors) => {
             // Gestion des erreurs de validation
-            if (onValidationError) {
-              onValidationError(errors);
-            } else if (shouldShowToast) {
+
+            if (shouldShowToast) {
               // Comportement par défaut
               Object.entries(errors).forEach(([field, errorMessages]) => {
                 errorMessages.forEach((error) => {
@@ -245,6 +244,9 @@ export const useCustomMutation = <TData = unknown, TVariables = unknown>(
                   });
                 });
               });
+            }
+            if (onValidationError) {
+              onValidationError(errors);
             }
           },
           cleanUp() {
@@ -261,9 +263,7 @@ export const useCustomMutation = <TData = unknown, TVariables = unknown>(
           },
           onError: (error) => {
             // Gestion des erreurs
-            if (onError) {
-              onError(error, variables);
-            } else if (shouldShowToast) {
+            if (shouldShowToast) {
               // Comportement par défaut
               if (Array.isArray(error)) {
                 error.forEach((errorMessage) => {
@@ -281,6 +281,9 @@ export const useCustomMutation = <TData = unknown, TVariables = unknown>(
                 });
               }
             }
+            if (onError) {
+              onError(error, variables);
+            }
           },
           errorMessage:
             messages.error ||
@@ -294,17 +297,17 @@ export const useCustomMutation = <TData = unknown, TVariables = unknown>(
     },
     onError: (error, variables) => {
       console.error("Erreur de mutation:", error);
-
-      // Gestion des erreurs de mutation
-      if (onError) {
-        onError(error, variables);
-      } else if (shouldShowToast) {
+      if (shouldShowToast) {
         // Comportement par défaut
         showToast({
           title: "Erreur",
           description: messages.error || "Une erreur s'est produite",
           color: "danger",
         });
+      }
+      // Gestion des erreurs de mutation
+      if (onError) {
+        onError(error, variables);
       }
 
       if (shouldUseLoading) {
